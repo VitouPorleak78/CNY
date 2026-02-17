@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Fortune 🧧</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #8b0000; 
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Locked to screen height */
+            margin: 0;
+            padding: 10px;
+            overflow: hidden; /* No scrolling on the main page */
+            position: relative;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            z-index: 10;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+/* --- HEART GRID --- */
+        .heart-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr); 
+            gap: 4px; 
+            width: 100%;
+            max-width: 380px; /* <--- CHANGE THIS (was 320px) */
+            margin-bottom: 10px; 
+            z-index: 10; 
+        }
+
+        .photo-slot {
+            width: 100%;
+            aspect-ratio: 1 / 1; 
+            border-radius: 50%; 
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            position: relative;
+            background: #b71c1c; 
+            border: 2px solid #ffd700; 
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-slot:hover {
+            transform: scale(1.1);
+            z-index: 20;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4); 
+        }
+
+        .empty {
+            visibility: hidden;
+        }
+
+        /* --- THE WISH CARD (Updated for Long Text) --- */
+        .message-box {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            width: 95%; /* Wider to fit sentences */
+            max-width: 400px;
+            text-align: center;
+            border: 4px double #d32f2f;
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lucky-number-box {
+            background: #d32f2f;
+            color: #ffd700;
+            padding: 10px;
+            border-radius: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            border: 2px solid #ffca28;
+        }
+
+        /* Chinese Characters - Smaller font for longer sentences */
+        .chinese-text {
+            font-size: 1.4rem; /* Adjusted for length */
+            font-weight: bold;
+            margin: 8px 0;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Pinyin & English */
+        .meaning {
+            font-size: 0.95rem;
+            color: white;
+            line-height: 1.4;
+        }
+
+        /* --- BACK BUTTON --- */
+        .back-btn {
+            background: none;
+            border: 2px solid #c62828;
+            color: #c62828;
+            padding: 8px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .back-btn:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        /* --- ANIMATIONS --- */
+        .coin-bg {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffe082, #ffb300);
+            border-radius: 50%;
+            border: 2px solid #f57f17;
+            z-index: 0;   
+            animation: fall linear forwards;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 10px;
+            opacity: 0.6; 
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+
+        .transition-coin {
+            position: absolute;
+            bottom: -50px;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffe082, #ffb300);
+            border-radius: 50%;
+            border: 2px solid #f57f17;
+            z-index: 100;
+            animation: flyUpAndFade 1.2s ease-out forwards;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        @keyframes flyUpAndFade {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Mobile tweaks for small screens */
+        @media (max-height: 700px) {
+            h1 { font-size: 1.5rem; margin-bottom: 5px; }
+            .heart-grid { max-width: 340px; } /* <--- CHANGE THIS (was 280px) */
+            .chinese-text { font-size: 1.2rem; }
+            .meaning { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>恭喜发财<br><span style="font-size: 1rem; color: #fffde7;">Happy Chinese New Year!</span></h1>
+
+    <div class="heart-grid" id="heartGrid"></div>
+
+    <div class="message-box">
+        <div class="lucky-number-box">
+            <div style="font-size: 0.85rem; color: #ffca28; margin-bottom: 5px;">Your Family Blessing:</div>
+            
+            <div class="chinese-text" id="wishChinese">---</div>
+            
+            <div class="meaning" id="wishTranslation">Loading...</div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='index.html'">Close Envelope</button>
+    </div>
+
+    <script>
+        // --- 1. FIRE GOLD COINS ---
+        function fireTransitionCoins() {
+            for (let i = 0; i < 30; i++) {
+                const coin = document.createElement('div');
+                coin.innerText = '财'; 
+                coin.classList.add('transition-coin');
+                coin.style.left = Math.random() * 100 + 'vw';
+                coin.style.animationDuration = (Math.random() * 0.5 + 0.8) + 's';
+                document.body.appendChild(coin);
+            }
+        }
+        fireTransitionCoins();
+
+        // --- 2. CONFIGURATION ---
+        const yourPhotos = [
+            "photoc1.jpg", "photoc2.jpg", "photoc3.jpg", "photoc4.jpg",
+            "photoc5.jpg", "photoc6.jpg", "photoc7.jpg", "photoc8.jpg",
+            "photoc9.jpg", "photoc10.jpg", "photoc11.jpg", 
+            "photoc12.jpg", "photoc13.jpg", "photoc14.jpg"
+        ];
+
+        const heartPattern = [
+            0, 1, 1, 0, 1, 1, 0,
+            1, 0, 0, 1, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 1,
+            0, 1, 0, 0, 0, 1, 0,
+            0, 0, 1, 0, 1, 0, 0,
+            0, 0, 0, 1, 0, 0, 0
+        ];
+
+        // --- 3. BUILD GRID ---
+        const gridContainer = document.getElementById('heartGrid');
+        let photoIndex = 0;
+        heartPattern.forEach((val) => {
+            const div = document.createElement('div');
+            if (val === 1) {
+                div.className = 'photo-slot';
+                const img = document.createElement('img');
+                img.src = yourPhotos[photoIndex % yourPhotos.length];
+                img.onerror = function() { this.style.display = 'none'; };
+                div.appendChild(img);
+                photoIndex++; 
+            } else {
+                div.className = 'empty';
+            }
+            gridContainer.appendChild(div);
+        });
+
+        // --- 4. COIN BG ---
+        function spawnCoinBg() {
+            const coin = document.createElement('div');
+            coin.classList.add('coin-bg');
+            coin.innerText = '财';
+            coin.style.left = Math.random() * 100 + 'vw';
+            coin.style.animationDuration = Math.random() * 4 + 5 + 's';
+            coin.style.transform = `scale(${Math.random() * 0.5 + 0.7})`;
+            document.body.appendChild(coin);
+            setTimeout(() => { coin.remove(); }, 9000);
+        }
+        setInterval(spawnCoinBg, 400);
+
+        // --- 5. LONG FAMILY WISHES ---
+        const familyWishes = [
+            { 
+                cn: "祝您和您的家人新年快乐，身体健康，万事如意！", 
+                py: "Zhù nín hé nín de jiārén xīnnián kuàilè, shēntǐ jiànkāng, wànshì rúyì!", 
+                en: "Wishing you and your family a Happy New Year, good health, and that everything goes as you hope!" 
+            },
+            { 
+                cn: "愿新年带给您和您的家人无尽的快乐与幸福，阖家安康！", 
+                py: "Yuàn xīnnián dài gěi nín hé nín de jiārén wújìn de kuàilè yǔ xìngfú, héjiā ānkāng!", 
+                en: "May the New Year bring you and your family endless joy and happiness, with peace and health for everyone!" 
+            },
+            { 
+                cn: "家和万事兴，祝您全家幸福美满，财源广进！", 
+                py: "Jiā hé wàn shì xīng, zhù nín quán jiā xìngfú měimǎn, cáiyuán guǎngjìn!", 
+                en: "Harmony in the family leads to prosperity. Wishing your whole family happiness and abundant wealth!" 
+            },
+            { 
+                cn: "祝您全家岁岁平安，年年有余，幸福安康！", 
+                py: "Zhù nín quán jiā suì suì píng'ān, nián nián yǒu yú, xìngfú ānkāng!", 
+                en: "Wishing your whole family peace year after year, abundance every year, and everlasting happiness!" 
+            },
+            { 
+                cn: "新春佳节，祝您和家人团团圆圆，笑口常开，好运连连！", 
+                py: "Xīnchūn jiājié, zhù nín hé jiārén tuántuán yuányuán, xiàokǒu chángkāi, hǎoyùn liánlián!", 
+                en: "On this Spring Festival, wishing you and your family unity, smiles, and continuous good luck!" 
+            }
+        ];
+
+        window.onload = function() {
+            const randomPick = familyWishes[Math.floor(Math.random() * familyWishes.length)];
+            document.getElementById('wishChinese').innerText = randomPick.cn;
+            document.getElementById('wishTranslation').innerHTML = `<i>${randomPick.py}</i><br><span style="color: #fffde7; font-weight: bold; display:block; margin-top:5px;">${randomPick.en}</span>`;
+        };
+    </script>
+</body>
+</html>

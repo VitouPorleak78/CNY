@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chinese New Year 🧧</title>
+    <style>
+        body {
+            background-color: #8b0000; /* Deep CNY Red */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #ffd700; /* CNY Gold */
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        /* The Red Envelope Container */
+        .angpao {
+            width: 250px;
+            height: 350px;
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ffca28;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .angpao:hover {
+            transform: scale(1.05);
+        }
+
+        /* The Gold Seal Button */
+        .gold-seal {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffe082, #ffb300);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: #b71c1c;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border: 3px solid #fff8e1;
+            z-index: 10;
+        }
+
+        /* Envelope flap design */
+        .angpao::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: #c62828;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 15px 15px 0 0;
+            z-index: 1;
+        }
+
+        /* Shake animation class triggered by JS */
+        .shake {
+            animation: shake-envelope 0.5s ease-in-out both;
+        }
+
+        @keyframes shake-envelope {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            50% { transform: rotate(-5deg) scale(1.05); }
+            75% { transform: rotate(5deg) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>新年快乐<br><span style="font-size: 1.2rem; color: white;">Happy Chinese New Year!</span></h1>
+    
+    <div class="angpao" id="envelopeBtn">
+        <div class="gold-seal">開</div> </div>
+
+    <script>
+        document.getElementById('envelopeBtn').addEventListener('click', function() {
+            // 1. Add shake animation
+            this.classList.add('shake');
+            
+            // 2. Wait for animation to finish, then navigate to the fortune page
+            setTimeout(() => {
+                window.location.href = 'fortune.html';
+            }, 600); 
+        });
+    </script>
+</body>
+</html>
